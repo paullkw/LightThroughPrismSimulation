@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Prism Lab — Explore the light within</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Prism Lab home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 27H2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 21 5-9 5 9Z" fill="currentColor" opacity=".25"/><path d="M19 18h10" stroke="#f39171" stroke-width="1.5"/><path d="M19 20h10" stroke="#eec66c" stroke-width="1.5"/><path d="M19 22h10" stroke="#84beb5" stroke-width="1.5"/></svg></span>
+        <span>prism<span class="brand-light">lab</span><small>AN INTERACTIVE EXPERIMENT</small></span>
+      </a>
+
+      <div class="sidebar-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE LIGHT LAB</div>
+        <h1>See light in a<br><em>new light.</em></h1>
+        <p class="intro">A little experiment in color, light, and the magic in between.</p>
+
+        <div class="divider"></div>
+        <div class="section-heading"><span>01</span><h2>Choose your light</h2></div>
+        <p class="section-copy">Select a source to shine through the prism.</p>
+        <div class="source-grid" role="group" aria-label="Light source">
+          <button class="source-card active" type="button" data-source="sunlight" aria-pressed="true">
+            <span class="source-icon sun-icon">☀</span><span class="source-name">Sunlight</span><span class="source-detail">Full spectrum</span><span class="check">✓</span>
+          </button>
+          <button class="source-card" type="button" data-source="white" aria-pressed="false">
+            <span class="source-icon white-icon"></span><span class="source-name">White light</span><span class="source-detail">Red + green + blue</span><span class="check">✓</span>
+          </button>
+          <button class="source-card" type="button" data-source="red" aria-pressed="false">
+            <span class="source-icon red-icon"></span><span class="source-name">Red light</span><span class="source-detail">Single color</span><span class="check">✓</span>
+          </button>
+          <button class="source-card" type="button" data-source="yellow" aria-pressed="false">
+            <span class="source-icon yellow-icon"></span><span class="source-name">Yellow light</span><span class="source-detail">Red + green</span><span class="check">✓</span>
+          </button>
+          <button class="source-card" type="button" data-source="green" aria-pressed="false">
+            <span class="source-icon green-icon"></span><span class="source-name">Green light</span><span class="source-detail">Single color</span><span class="check">✓</span>
+          </button>
+          <button class="source-card" type="button" data-source="cyan" aria-pressed="false">
+            <span class="source-icon cyan-icon"></span><span class="source-name">Cyan light</span><span class="source-detail">Green + blue</span><span class="check">✓</span>
+          </button>
+          <button class="source-card" type="button" data-source="blue" aria-pressed="false">
+            <span class="source-icon blue-icon"></span><span class="source-name">Blue light</span><span class="source-detail">Single color</span><span class="check">✓</span>
+          </button>
+        </div>
+
+        <div class="divider controls-divider"></div>
+        <div class="section-heading"><span>02</span><h2>Adjust beam width</h2></div>
+        <p class="section-copy">Make your beam a little wider or narrower.</p>
+        <div class="range-header"><label for="beam-width">BEAM WIDTH</label><output id="width-value" for="beam-width">36 px</output></div>
+        <input id="beam-width" type="range" min="10" max="90" value="36" step="1">
+        <div class="range-labels"><span>FINE</span><span>WIDE</span></div>
+
+        <div class="sidebar-actions">
+          <button id="start-button" class="start-button" type="button"><span class="play-icon">▶</span><span id="start-label">Start experiment</span><span class="button-arrow">↗</span></button>
+          <button id="reset-button" class="reset-button" type="button"><span aria-hidden="true">↺</span> Reset experiment</button>
+        </div>
+      </div>
+      <div class="sidebar-footer"><span class="footer-sparkle">✳</span> MADE FOR CURIOUS MINDS <span>✦</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><span class="topbar-dot"></span> AN INTERACTIVE STUDY OF LIGHT</div><div class="topbar-right">EXPERIMENT NO. 001 <span>✳</span></div></header>
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <div><div class="eyebrow workspace-eyebrow">WELCOME TO THE LAB <span>✳</span></div><h2 id="workspace-title">A little light exploration<span>.</span></h2><p>Set the scene, press play, and watch the colors unfold.</p></div>
+          <div class="chapter"><span>THE SCIENCE OF</span><strong>seeing <i>color.</i></strong></div>
+        </div>
+
+        <div class="simulation-panel">
+          <div class="panel-top"><span><span class="live-dot"></span> LIVE SIMULATION</span><span class="panel-coordinates">OPTICS LAB &nbsp; / &nbsp; 01</span></div>
+          <div class="simulation-stage">
+            <svg id="simulation" viewBox="0 0 1000 560" role="img" aria-labelledby="svg-title svg-description">
+              <title id="svg-title">Light passing through a triangular prism</title>
+              <desc id="svg-description">Select a light source and press start to watch its colors refract through a glass prism.</desc>
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/></pattern>
+                <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b6e0df" stop-opacity=".2"/><stop offset=".48" stop-color="#6b9b9d" stop-opacity=".08"/><stop offset="1" stop-color="#b8d9cb" stop-opacity=".2"/></linearGradient>
+                <filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+                <clipPath id="reveal"><rect id="reveal-rect" x="0" y="0" width="0" height="560"/></clipPath>
+              </defs>
+              <rect width="1000" height="560" fill="url(#grid)"/>
+              <circle cx="500" cy="280" r="205" fill="none" stroke="#fff" stroke-opacity=".045" stroke-dasharray="3 8"/>
+              <circle cx="500" cy="280" r="157" fill="none" stroke="#fff" stroke-opacity=".035"/>
+              <path d="M500 85V475M305 280H695" stroke="#fff" stroke-opacity=".045" stroke-dasharray="3 8"/>
+              <g class="stage-labels"><text x="54" y="137">LIGHT SOURCE</text><text x="450" y="67">GLASS PRISM</text><text x="833" y="137">SPECTRUM</text></g>
+              <g class="stage-marks"><path d="M54 151h50M450 81h50M833 151h50"/><circle cx="104" cy="151" r="2"/><circle cx="500" cy="81" r="2"/><circle cx="883" cy="151" r="2"/></g>
+              <g id="beam-glow" clip-path="url(#reveal)" filter="url(#blur)"></g>
+              <g id="beam-incoming" clip-path="url(#reveal)"></g>
+              <polygon points="500,120 340,455 660,455" fill="url(#glass)" stroke="#d4eeee" stroke-opacity=".72" stroke-width="1.5"/>
+              <path d="M500 120 340 455h320Z" fill="none" stroke="#d4eeee" stroke-opacity=".12" stroke-width="7"/>
+              <path d="M500 120 510 140M340 455h22" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+              <g id="beam-refracted" clip-path="url(#reveal)"></g>
+              <g class="source-device">
+                <rect x="22" y="246" width="39" height="68" rx="5" fill="#252c2b" stroke="#879d98" stroke-opacity=".65"/>
+                <rect x="29" y="255" width="26" height="50" rx="2" fill="#131b1a" stroke="#5b706c"/>
+                <rect x="61" y="254" width="7" height="52" rx="2" fill="#a3b6aa"/>
+                <circle id="source-indicator" cx="42" cy="280" r="7" fill="#fff5d5"/>
+              </g>
+              <g class="stage-bottom"><text x="35" y="525">FIG. 01</text><text x="115" y="525">REFRACTION &amp; DISPERSION</text><text x="908" y="525">PRISM LAB</text></g>
+            </svg>
+            <div class="stage-hint" id="stage-hint"><span>✳</span> READY WHEN YOU ARE</div>
+          </div>
+          <div class="panel-bottom">
+            <div class="panel-status"><span id="status-dot"></span><span id="status-text">READY TO EXPLORE</span></div>
+            <div class="panel-instruction" id="panel-instruction">Your experiment is waiting to begin <span>↖</span></div>
+          </div>
+        </div>
+
+        <div class="below-panel">
+          <div class="observation"><span class="observation-icon">✳</span><div><h3>A brighter idea</h3><p id="observation-text">Sunlight may look white, but it's made up of a whole spectrum of colors.</p></div></div>
+          <div class="spectrum-key"><span>THE VISIBLE SPECTRUM</span><div class="spectrum-bar"></div><div class="spectrum-numbers"><span>~700 nm</span><span>~400 nm</span></div></div>
+        </div>
+      </section>
+      <footer class="main-footer"><span>AN EXPERIMENT IN CURIOSITY</span><span>TAKE A MOMENT TO WONDER <span>✳</span></span></footer>
+    </main>
+  </div>
+</body>
+</html>
